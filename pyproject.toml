@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitignore-gen"
+version = "0.1.0"
+description = "Repo-aware .gitignore generator, stack detector, and tracked-file leak auditor for Python, JS/TS, Rust, Go, Docker, and AI repos"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Aman Hammad", email = "amanhammadk@gmail.com"},
+]
+keywords = ["git", "gitignore", "cli", "security", "developer-tools", "audit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+gitignore-gen = "gitignore_gen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amanhammadK/gitignore-gen"
+Repository = "https://github.com/amanhammadK/gitignore-gen"
+Issues = "https://github.com/amanhammadK/gitignore-gen/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
